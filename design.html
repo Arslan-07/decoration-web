@@ -1,410 +1,1287 @@
+
 <!doctype html>
 <html lang="en">
 
 <head>
-    <title>Design</title>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-    <link rel="icon"
-        href="https://images.pexels.com/photos/10401500/pexels-photo-10401500.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load ">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Decor Studio - Explore beautiful interior decoration ideas, modern living spaces and creative design inspiration.">
+
+    <meta name="theme-color" content="#24352d">
+
+    <title>Decor Studio | Interior Design</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
     <style>
-        .bg-own {
-            background-color: beige;
+        :root {
+            --primary: #24352d;
+            --secondary: #344b40;
+            --gold: #c49a5a;
+            --cream: #f7f5ef;
+            --dark: #242923;
+            --muted: #6d746d;
         }
 
-        /* css for shapes  */
-        .custom-shape-divider-top-1730978794 {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    overflow: hidden;
-    line-height: 0;
-}
+        * {
+            box-sizing: border-box;
+        }
 
-.custom-shape-divider-top-1730978794 svg {
-    position: relative;
-    display: block;
-    width: calc(100% + 1.3px);
-    height: 150px;
-    transform: rotateY(180deg);
-}
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
 
-.custom-shape-divider-top-1730978794 .shape-fill {
-    fill: #FFFFFF;
-}
+        body {
+            margin: 0;
+            font-family: "DM Sans", sans-serif;
+            color: var(--dark);
+            line-height: 1.7;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: "Playfair Display", serif;
+        }
+
+        .section-padding {
+            padding: 85px 0;
+        }
+
+        .section-label {
+            color: var(--gold);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .section-title {
+            color: var(--primary);
+            font-size: clamp(32px, 4vw, 50px);
+            line-height: 1.2;
+        }
+
+        .text-muted-custom {
+            color: var(--muted);
+        }
+
+        /* Buttons */
+
+        .btn-gold {
+            background: var(--gold);
+            color: white;
+            border: 1px solid var(--gold);
+            border-radius: 3px;
+            padding: 12px 25px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .btn-gold:hover {
+            background: #a77f45;
+            border-color: #a77f45;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .btn-outline-forest {
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            border-radius: 3px;
+            padding: 12px 25px;
+            font-weight: 600;
+        }
+
+        .btn-outline-forest:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Navbar */
+
+        .navbar {
+            background: white;
+            box-shadow: 0 3px 20px rgba(0, 0, 0, .06);
+        }
+
+        .navbar-brand {
+            color: var(--primary);
+            font-family: "Playfair Display", serif;
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        .brand-dot {
+            color: var(--gold);
+        }
+
+        .navbar .nav-link {
+            color: #454d46;
+            font-weight: 600;
+            margin: 0 7px;
+        }
+
+        .navbar .nav-link:hover {
+            color: var(--gold);
+        }
+
+        /* Hero */
+
+        .hero {
+            min-height: 650px;
+            display: flex;
+            align-items: center;
+            color: white;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(20, 34, 27, .88),
+                    rgba(20, 34, 27, .30)
+                ),
+                url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2000&q=85")
+                center/cover no-repeat;
+        }
+
+        .hero-content {
+            max-width: 680px;
+            padding: 100px 0;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 6vw, 78px);
+            line-height: 1.08;
+            margin: 20px 0;
+        }
+
+        .hero p {
+            max-width: 550px;
+            color: rgba(255, 255, 255, .85);
+            font-size: 17px;
+        }
+
+        /* Features */
+
+        .features-section {
+            background: var(--cream);
+        }
+
+        .feature-card {
+            height: 100%;
+            padding: 35px 25px;
+            background: white;
+            border: 1px solid #eee9df;
+            text-align: center;
+            transition: .3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(36, 53, 45, .10);
+        }
+
+        .feature-icon {
+            width: 58px;
+            height: 58px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: #f4eee3;
+            color: var(--gold);
+            font-size: 23px;
+        }
+
+        .feature-card h3 {
+            color: var(--primary);
+            font-size: 23px;
+        }
+
+        /* About sections */
+
+        .editorial-image {
+            width: 100%;
+            height: 430px;
+            object-fit: cover;
+        }
+
+        .editorial-copy {
+            padding: 30px 5%;
+        }
+
+        .check-list {
+            list-style: none;
+            padding: 0;
+            margin: 25px 0;
+        }
+
+        .check-list li {
+            margin: 12px 0;
+            color: var(--muted);
+        }
+
+        .check-list i {
+            color: var(--gold);
+            margin-right: 10px;
+        }
+
+        /* Gallery */
+
+        .gallery-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-card img {
+            width: 100%;
+            height: 310px;
+            object-fit: cover;
+            transition: transform .5s;
+        }
+
+        .gallery-card:hover img {
+            transform: scale(1.06);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            inset: auto 0 0;
+            padding: 40px 20px 18px;
+            color: white;
+            background: linear-gradient(transparent, rgba(0, 0, 0, .75));
+        }
+
+        .gallery-caption h3 {
+            margin: 0;
+            font-size: 23px;
+        }
+
+        /* FAQ */
+
+        .faq-section {
+            background: var(--cream);
+        }
+
+        .accordion-item {
+            border: 0;
+            border-bottom: 1px solid #e5dfd3;
+            background: transparent;
+        }
+
+        .accordion-button {
+            padding: 22px 8px;
+            background: transparent;
+            color: var(--primary);
+            font-weight: 700;
+            box-shadow: none !important;
+        }
+
+        .accordion-button:not(.collapsed) {
+            color: var(--gold);
+            background: transparent;
+        }
+
+        .accordion-body {
+            padding: 0 8px 22px;
+            color: var(--muted);
+        }
+
+        /* Contact CTA */
+
+        .cta-section {
+            background: var(--primary);
+            color: white;
+        }
+
+        .cta-section h2 {
+            font-size: clamp(32px, 4vw, 50px);
+        }
+
+        /* Newsletter */
+
+        .newsletter-section {
+            background: #eee9df;
+        }
+
+        .newsletter-form {
+            max-width: 540px;
+            margin: 25px auto 0;
+        }
+
+        .newsletter-form .form-control {
+            min-height: 49px;
+            border-radius: 3px;
+        }
+
+        /* Footer */
+
+        footer {
+            background: #18251e;
+            color: rgba(255, 255, 255, .75);
+        }
+
+        .footer-brand {
+            color: white;
+            font-family: "Playfair Display", serif;
+            font-size: 26px;
+        }
+
+        .social-link {
+            display: inline-grid;
+            place-items: center;
+            width: 40px;
+            height: 40px;
+            margin: 0 4px;
+            border: 1px solid rgba(255, 255, 255, .3);
+            border-radius: 50%;
+            color: white;
+            transition: .3s;
+        }
+
+        .social-link:hover {
+            color: var(--primary);
+            background: var(--gold);
+            border-color: var(--gold);
+        }
+
+        /* Back to top */
+
+        .back-to-top {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 1000;
+            width: 45px;
+            height: 45px;
+            display: grid;
+            place-items: center;
+            color: white;
+            background: var(--primary);
+            border-radius: 50%;
+            opacity: 0;
+            visibility: hidden;
+            transition: .3s;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 767px) {
+            .section-padding {
+                padding: 60px 0;
+            }
+
+            .hero {
+                min-height: 560px;
+                background-position: 58% center;
+            }
+
+            .hero-content {
+                padding: 75px 10px;
+            }
+
+            .editorial-image {
+                height: 300px;
+            }
+
+            .editorial-copy {
+                padding: 25px 10px;
+            }
+
+            .gallery-card img {
+                height: 270px;
+            }
+        }
     </style>
 </head>
 
 <body>
-    <!-- navbar  -->
-    <nav class="navbar navbar-expand-lg navbar-light bg-light">
-        <div class="container-fluid">
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo01"
-                aria-controls="navbarTogglerDemo01" aria-expanded="false" aria-label="Toggle navigation">
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+
+            <a class="navbar-brand" href="#home">
+                Decor Studio<span class="brand-dot">.</span>
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNavigation"
+                aria-controls="mainNavigation"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+
                 <span class="navbar-toggler-icon"></span>
             </button>
-            <div class="collapse navbar-collapse" id="navbarTogglerDemo01">
-                <a class="navbar-brand" href="#">Hidden brand</a>
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+            <div class="collapse navbar-collapse" id="mainNavigation">
+
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+
                     <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="#">Home</a>
+                        <a class="nav-link" href="#home">Home</a>
                     </li>
+
                     <li class="nav-item">
-                        <a class="nav-link" href="#">Link</a>
+                        <a class="nav-link" href="#about">About</a>
                     </li>
+
                     <li class="nav-item">
-                        <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+                        <a class="nav-link" href="#services">Services</a>
                     </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#projects">Projects</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#faq">FAQs</a>
+                    </li>
+
+                    <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+                        <a class="btn btn-gold" href="#contact">
+                            Get in touch
+                        </a>
+                    </li>
+
                 </ul>
-                <form class="d-flex" role="search">
-                    <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
-                    <button class="btn btn-outline-success" type="submit">Search</button>
-                </form>
+
             </div>
         </div>
     </nav>
-    <!-- section1  -->
-    <section class="hero-section text-center bg-primary mt-4">
-        <div class="row align-items-center">
-            <div class="col-6">
-                <h1>Lorem ipsum dolor sit amet.</h1>
-                <p>Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem ipsum dolor sit amet
-                    consectetur adipisicing elit. Ex, temporibus reprehenderit nulla obcaecati explicabo vitae deleniti
-                    necessitatibus nesciunt, sint fuga laudantium. Fugit illo totam enim tempora dolores quaerat velit
-                    quasi.</p>
-                <button class="btn btn-warning btn-outline-light mx-2">Details</button>
-                <button class="btn btn-outline-light btn-warning  mx-2">Contact</button>
-
-            </div>
-            <div class="col-6">
-                <img src="https://images.pexels.com/photos/10401500/pexels-photo-10401500.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load"
-                    alt="This is" class="img-thumbnail m-4" style=" height: 400px; width: 400px;">
-            </div>
-            
-        </div>
 
 
+    <main>
 
+        <!-- HERO SECTION -->
 
-    </section>
+        <header class="hero" id="home">
 
+            <div class="container">
 
-    <!-- section2  -->
+                <div class="hero-content">
 
-    <section class="bg-own ">
-        
-        <div class="container mt-5 ">
-            <div class="row " style="justify-content: center;">
-                <div class="card col-4 m-4" style="width: 18rem; text-align: center;">
-                    <div class="card-body">
-                        <i class="fa-solid fa-house"></i>
-                        <h5 class="card-title">Features 1</h5>
-                        <p class="card-text">Some quick example text to build on the card title and make up the bulk of
-                            the card's content.</p>
-                    </div>
-                </div>
+                    <span class="section-label">
+                        Thoughtful interiors · Timeless style
+                    </span>
 
-                <div class="card col-4 m-4" style="width: 18rem; text-align: center;">
-                    <div class="card-body">
-                        <i class="fa-solid fa-house"></i>
+                    <h1>
+                        Make room for a more beautiful life.
+                    </h1>
 
-                        <h5 class="card-title">Features 2</h5>
-                        <p class="card-text">Some quick example text to build on the card title and make up the bulk of
-                            the card's content.</p>
-                    </div>
-                </div>
+                    <p>
+                        Discover welcoming spaces shaped by considered
+                        details, natural textures, and a sense of balance.
+                    </p>
 
-                <div class="card col-3 m-4" style="width: 18rem; text-align: center;">
-                    <div class="card-body">
-                        <i class="fa-solid fa-house"></i>
+                    <div class="d-flex flex-wrap gap-3 mt-4">
 
-                        <h5 class="card-title">Features 3</h5>
-                        <p class="card-text">Some quick example text to build on the card title and make up the bulk of
-                            the card's content.</p>
+                        <a href="#projects" class="btn btn-gold">
+                            Explore designs
+                        </a>
+
+                        <a href="#about"
+                            class="btn btn-outline-light rounded-0 px-4 py-3">
+                            Discover our approach
+                        </a>
+
                     </div>
 
                 </div>
-            </div>
-
-
-        </div>
-    </section>
-
-
-    <!-- section3  -->
-
-    <section class="hero-section text-center mt-5 bg-own">
-
-        <div class="row align-items-center ms-5">
-            <div class="col-6">
-                <h1>Lorem ipsum dolor sit amet.</h1>
-                <p>Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem ipsum dolor sit amet
-                    consectetur adipisicing elit. Beatae nihil dolore reiciendis minus ratione temporibus omnis veniam
-                    pariatur, aliquid error et earum quia consectetur sit perspiciatis nisi eos dicta soluta.</p>
-                <button class="btn btn-warning btn-outline-light mx-2">Details</button>
-                <button class="btn btn-outline-light btn-warning  mx-2">Contact</button>
-
-            </div>
-            <div class="col-6">
-                <img src="https://images.pexels.com/photos/10401500/pexels-photo-10401500.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load"
-                    alt="This is" class="img-thumbnail m-4" style="height: 400px ; width: 400px;">
-            </div>
-        </div>
-
-    </section>
-
-    <!-- section4  -->
-    <section class="hero-section text-center mt-5 bg-own">
-
-        <div class="row align-items-center">
-            <div class="col-6">
-                <img src="https://images.pexels.com/photos/10401500/pexels-photo-10401500.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load"
-                    alt="This is" class="img-thumbnail m-4" style="height: 400px ; width: 400px;">
-            </div>
-            <div class="col-5">
-                <h1>Lorem ipsum dolor sit amet.</h1>
-                <p>Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem ipsum dolor sit amet
-                    consectetur adipisicing elit. Beatae nihil dolore reiciendis minus ratione temporibus omnis veniam
-                    pariatur, aliquid error et earum quia consectetur sit perspiciatis nisi eos dicta soluta.</p>
-                <button class="btn btn-warning btn-outline-light mx-2">Details</button>
-                <button class="btn btn-outline-light btn-warning  mx-2">Contact</button>
 
             </div>
 
-        </div>
+        </header>
 
-    </section>
 
-    <!-- section5  -->
+        <!-- SERVICES / FEATURES -->
 
-    <section class="bg-white-section bg-primary">
-        <div class="container mt-5 ">
-            <div class="row " style="justify-content: center;">
-                <div class="card col-4 m-4" style="width: 18rem; text-align: center;">
-                    <div class="card-body">
-                        <i class="fa-solid fa-house"></i>
-                        <h5 class="card-title">Features 1</h5>
-                        <p class="card-text">Some quick example text to build on the card title and make up the bulk of
-                            the card's content.</p>
-                    </div>
+        <section class="features-section section-padding" id="services">
+
+            <div class="container">
+
+                <div class="text-center mx-auto mb-5"
+                    style="max-width:650px;">
+
+                    <span class="section-label">
+                        What we focus on
+                    </span>
+
+                    <h2 class="section-title mt-3">
+                        Design that feels like you
+                    </h2>
+
+                    <p class="text-muted-custom mt-3">
+                        A good space should look beautiful, work naturally,
+                        and feel comfortable every day.
+                    </p>
+
                 </div>
 
-                <div class="card col-4 m-4" style="width: 18rem; text-align: center;">
-                    <div class="card-body">
-                        <i class="fa-solid fa-house"></i>
+                <div class="row g-4">
 
-                        <h5 class="card-title">Features 2</h5>
-                        <p class="card-text">Some quick example text to build on the card title and make up the bulk of
-                            the card's content.</p>
+                    <div class="col-12 col-md-6 col-lg-4">
+
+                        <article class="feature-card">
+
+                            <div class="feature-icon">
+                                <i class="fa-solid fa-couch"></i>
+                            </div>
+
+                            <h3>Interior Styling</h3>
+
+                            <p class="text-muted-custom mb-0">
+                                Thoughtful furniture, colors, and finishing
+                                touches for a cohesive space.
+                            </p>
+
+                        </article>
+
                     </div>
+
+                    <div class="col-12 col-md-6 col-lg-4">
+
+                        <article class="feature-card">
+
+                            <div class="feature-icon">
+                                <i class="fa-solid fa-ruler-combined"></i>
+                            </div>
+
+                            <h3>Space Planning</h3>
+
+                            <p class="text-muted-custom mb-0">
+                                Practical layouts that make the most of
+                                your room and its natural flow.
+                            </p>
+
+                        </article>
+
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-4">
+
+                        <article class="feature-card">
+
+                            <div class="feature-icon">
+                                <i class="fa-solid fa-lightbulb"></i>
+                            </div>
+
+                            <h3>Lighting Ideas</h3>
+
+                            <p class="text-muted-custom mb-0">
+                                Layered lighting concepts that bring
+                                warmth, comfort, and character.
+                            </p>
+
+                        </article>
+
+                    </div>
+
                 </div>
 
-                <div class="card col-3 m-4" style="width: 18rem; text-align: center;">
-                    <div class="card-body">
-                        <i class="fa-solid fa-house"></i>
-
-                        <h5 class="card-title">Features 3</h5>
-                        <p class="card-text">Some quick example text to build on the card title and make up the bulk of
-                            the card's content.</p>
-                    </div>
-
-                </div>
             </div>
 
+        </section>
 
-        </div>
-    </section>
-    <!-- FAQ Section -->
 
-    <section>
-        <div class="row mt-5 mb-5 bg-own justify-content-around">
+        <!-- ABOUT SECTION -->
 
-            <div class="col-3 " style=" margin: 10px;">
-                <div class="card" style="width: 18rem;">
-                    <img src="https://images.pexels.com/photos/10401500/pexels-photo-10401500.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load "
-                        class="card-img-top" alt="..." style="height: 250px;">
-                    <div class="card-body">
-                        <h5 class="card-title">Card title</h5>
-                        <p class="card-text">Some quick example text to build on the card title and make up the bulk of
-                            the card's content.</p>
-                        <a href="#" class="btn btn-primary">Go somewhere</a>
+        <section class="section-padding" id="about">
+
+            <div class="container">
+
+                <div class="row align-items-center g-5">
+
+                    <div class="col-12 col-lg-6">
+
+                        <img
+                            class="editorial-image"
+                            src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1100&q=85"
+                            alt="Modern living room interior"
+                            loading="lazy">
+
                     </div>
+
+                    <div class="col-12 col-lg-6">
+
+                        <div class="editorial-copy">
+
+                            <span class="section-label">
+                                A little about us
+                            </span>
+
+                            <h2 class="section-title mt-3">
+                                Spaces with purpose and personality
+                            </h2>
+
+                            <p class="text-muted-custom mt-3">
+                                The best interiors are more than attractive
+                                rooms. They support the way people live,
+                                gather, rest, and work.
+                            </p>
+
+                            <ul class="check-list">
+
+                                <li>
+                                    <i class="fa-solid fa-check"></i>
+                                    Comfortable, functional layouts
+                                </li>
+
+                                <li>
+                                    <i class="fa-solid fa-check"></i>
+                                    Balanced colors and materials
+                                </li>
+
+                                <li>
+                                    <i class="fa-solid fa-check"></i>
+                                    Details that make a space personal
+                                </li>
+
+                            </ul>
+
+                            <a href="#contact"
+                                class="btn btn-outline-forest">
+                                Start a conversation
+                            </a>
+
+                        </div>
+
+                    </div>
+
                 </div>
+
             </div>
 
-            <div class="col-8 mt-3">
-                <div class="accordion accordion-flush" id="accordionFlushExample">
-                    <div class="accordion-item">
-                        <h2 class="accordion-header">
-                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                                data-bs-target="#flush-collapseOne" aria-expanded="false"
-                                aria-controls="flush-collapseOne">
-                                Accordion Item #1
-                            </button>
-                        </h2>
-                        <div id="flush-collapseOne" class="accordion-collapse collapse"
-                            data-bs-parent="#accordionFlushExample">
-                            <div class="accordion-body">Placeholder content for this accordion, which is intended to
-                                demonstrate the <code>.accordion-flush</code> class. This is the first item's accordion
-                                body.</div>
-                        </div>
-                    </div>
+        </section>
 
 
-                    
-                    <div class="accordion-item">
-                        <h2 class="accordion-header">
-                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                                data-bs-target="#flush-collapseTwo" aria-expanded="false"
-                                aria-controls="flush-collapseTwo">
-                                Accordion Item #2
-                            </button>
-                        </h2>
-                        <div id="flush-collapseTwo" class="accordion-collapse collapse"
-                            data-bs-parent="#accordionFlushExample">
-                            <div class="accordion-body">Placeholder content for this accordion, which is intended to
-                                demonstrate the <code>.accordion-flush</code> class. This is the second item's accordion
-                                body. Let's imagine this being filled with some actual content.</div>
+        <!-- DESIGN APPROACH -->
+
+        <section class="section-padding" style="background:var(--cream);">
+
+            <div class="container">
+
+                <div class="row align-items-center g-5">
+
+                    <div class="col-12 col-lg-6 order-2 order-lg-1">
+
+                        <div class="editorial-copy">
+
+                            <span class="section-label">
+                                Our approach
+                            </span>
+
+                            <h2 class="section-title mt-3">
+                                Simple choices. Lasting impact.
+                            </h2>
+
+                            <p class="text-muted-custom mt-3">
+                                From the first idea to the final details,
+                                a clear design direction helps every
+                                element work together.
+                            </p>
+
+                            <p class="text-muted-custom">
+                                Good design combines comfort, function,
+                                and visual balance.
+                            </p>
+
+                            <a href="#projects" class="btn btn-gold">
+                                View inspiration
+                            </a>
+
                         </div>
+
                     </div>
-                    <div class="accordion-item">
-                        <h2 class="accordion-header">
-                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                                data-bs-target="#flush-collapseThree" aria-expanded="false"
-                                aria-controls="flush-collapseThree">
-                                Accordion Item #3
-                            </button>
-                        </h2>
-                        <div id="flush-collapseTwo" class="accordion-collapse collapse"
-                            data-bs-parent="#accordionFlushExample">
-                            <div class="accordion-body">Placeholder content for this accordion, which is intended to
-                                demonstrate the <code>.accordion-flush</code> class. This is the second item's accordion
-                                body. Let's imagine this being filled with some actual content.</div>
-                        </div>
+
+                    <div class="col-12 col-lg-6 order-1 order-lg-2">
+
+                        <img
+                            class="editorial-image"
+                            src="https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?auto=format&fit=crop&w=1100&q=85"
+                            alt="Modern dining area"
+                            loading="lazy">
+
                     </div>
-                    <div class="accordion-item">
-                        <h2 class="accordion-header">
-                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                                data-bs-target="#flush-collapseThree" aria-expanded="false"
-                                aria-controls="flush-collapseThree">
-                                Accordion Item #4
-                            </button>
-                        </h2>
-                        <div id="flush-collapseTwo" class="accordion-collapse collapse"
-                            data-bs-parent="#accordionFlushExample">
-                            <div class="accordion-body">Placeholder content for this accordion, which is intended to
-                                demonstrate the <code>.accordion-flush</code> class. This is the second item's accordion
-                                body. Let's imagine this being filled with some actual content.</div>
-                        </div>
-                    </div>
-                    <div class="accordion-item">
-                        <h2 class="accordion-header">
-                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                                data-bs-target="#flush-collapseThree" aria-expanded="false"
-                                aria-controls="flush-collapseThree">
-                                Accordion Item #5
-                            </button>
-                        </h2>
-                        <div id="flush-collapseTwo" class="accordion-collapse collapse"
-                            data-bs-parent="#accordionFlushExample">
-                            <div class="accordion-body">Placeholder content for this accordion, which is intended to
-                                demonstrate the <code>.accordion-flush</code> class. This is the second item's accordion
-                                body. Let's imagine this being filled with some actual content.</div>
-                        </div>
-                    </div>
-                    <div class="accordion-item">
-                        <h2 class="accordion-header">
-                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                                data-bs-target="#flush-collapseThree" aria-expanded="false"
-                                aria-controls="flush-collapseThree">
-                                Accordion Item #6
-                            </button>
-                        </h2>
-                        <div id="flush-collapseTwo" class="accordion-collapse collapse"
-                            data-bs-parent="#accordionFlushExample">
-                            <div class="accordion-body">Placeholder content for this accordion, which is intended to
-                                demonstrate the <code>.accordion-flush</code> class. This is the second item's accordion
-                                body. Let's imagine this being filled with some actual content.</div>
-                        </div>
-                    </div>
-                    <div class="accordion-item">
-                        <h2 class="accordion-header">
-                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                                data-bs-target="#flush-collapseThree" aria-expanded="false"
-                                aria-controls="flush-collapseThree">
-                                Accordion Item #7
-                            </button>
-                        </h2>
-                        <div id="flush-collapseTwo" class="accordion-collapse collapse"
-                            data-bs-parent="#accordionFlushExample">
-                            <div class="accordion-body">Placeholder content for this accordion, which is intended to
-                                demonstrate the <code>.accordion-flush</code> class. This is the second item's accordion
-                                body. Let's imagine this being filled with some actual content.</div>
-                        </div>
-                    </div>
-                    <div class="accordion-item">
-                        <h2 class="accordion-header">
-                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                                data-bs-target="#flush-collapseThree" aria-expanded="false"
-                                aria-controls="flush-collapseThree">
-                                Accordion Item #8
-                            </button>
-                        </h2>
-                        <div id="flush-collapseThree" class="accordion-collapse collapse"
-                            data-bs-parent="#accordionFlushExample">
-                            <div class="accordion-body">Placeholder content for this accordion, which is intended to
-                                demonstrate the <code>.accordion-flush</code> class. This is the third item's accordion
-                                body. Nothing more exciting happening here in terms of content, but just filling up the
-                                space to make it look, at least at first glance, a bit more representative of how this
-                                would look in a real-world application.</div>
-                        </div>
-                    </div>
+
                 </div>
+
             </div>
-        </div>
 
-    </section>
-    <!-- Subscribe Section -->
-    <section id="signup" class=" bg-primary text-center py-5">
-        <div class="container">
-            <h4>Subscribe to Our Daily Newsletter</h4>
-            <form class="form-inline justify-content-center mt-3">
-                <input type="email" class="form-control mr-2" placeholder="Enter your email">
-                <button type="submit" class="btn btn-warning">Subscribe</button>
-            </form>
-        </div>
-    </section>
+        </section>
 
 
-    <!-- Footer with Social Media Icons -->
-    <footer class="bg-dark text-white text-center py-4">
-        <p>Designed by Your Arsalan Younis</p>
-        <div>
-            <a href="#" class="text-white mx-2"><i class="fab fa-facebook-f"></i></a>
-            <a href="#" class="text-white mx-2"><i class="fab fa-twitter"></i></a>
-            <a href="#" class="text-white mx-2"><i class="fab fa-linkedin-in"></i></a>
-            <a href="#" class="text-white mx-2"><i class="fab fa-instagram"></i></a>
+        <!-- PROJECT GALLERY -->
+
+        <section class="section-padding" id="projects">
+
+            <div class="container">
+
+                <div class="mb-5">
+
+                    <span class="section-label">
+                        Visual inspiration
+                    </span>
+
+                    <h2 class="section-title mt-3">
+                        Explore different spaces
+                    </h2>
+
+                    <p class="text-muted-custom">
+                        A gallery of interior styles and spaces.
+                    </p>
+
+                </div>
+
+                <div class="row g-4">
+
+                    <div class="col-12 col-md-6 col-lg-4">
+
+                        <article class="gallery-card">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=85"
+                                alt="Contemporary living room"
+                                loading="lazy">
+
+                            <div class="gallery-caption">
+                                <h3>Living Spaces</h3>
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-4">
+
+                        <article class="gallery-card">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=900&q=85"
+                                alt="Modern kitchen"
+                                loading="lazy">
+
+                            <div class="gallery-caption">
+                                <h3>Modern Kitchens</h3>
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-4">
+
+                        <article class="gallery-card">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=85"
+                                alt="Elegant bedroom"
+                                loading="lazy">
+
+                            <div class="gallery-caption">
+                                <h3>Quiet Bedrooms</h3>
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FAQ SECTION -->
+
+        <section class="faq-section section-padding" id="faq">
+
+            <div class="container">
+
+                <div class="row g-5 align-items-start">
+
+                    <div class="col-12 col-lg-4">
+
+                        <span class="section-label">
+                            Helpful information
+                        </span>
+
+                        <h2 class="section-title mt-3">
+                            Frequently asked questions
+                        </h2>
+
+                        <p class="text-muted-custom mt-3">
+                            A few common questions about planning
+                            and decorating a space.
+                        </p>
+
+                        <img
+                            class="img-fluid mt-3"
+                            src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=85"
+                            alt="Interior decoration details"
+                            loading="lazy">
+
+                    </div>
+
+                    <div class="col-12 col-lg-8">
+
+                        <div class="accordion accordion-flush"
+                            id="faqAccordion">
+
+                            <!-- FAQ 1 -->
+
+                            <div class="accordion-item">
+
+                                <h3 class="accordion-header"
+                                    id="faqHeadingOne">
+
+                                    <button class="accordion-button"
+                                        type="button"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#faqOne"
+                                        aria-expanded="true"
+                                        aria-controls="faqOne">
+
+                                        Where should I start when decorating a room?
+
+                                    </button>
+
+                                </h3>
+
+                                <div id="faqOne"
+                                    class="accordion-collapse collapse show"
+                                    aria-labelledby="faqHeadingOne"
+                                    data-bs-parent="#faqAccordion">
+
+                                    <div class="accordion-body">
+                                        Start by thinking about how you use
+                                        the room, what you need to keep,
+                                        and the feeling you want the space
+                                        to create.
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- FAQ 2 -->
+
+                            <div class="accordion-item">
+
+                                <h3 class="accordion-header"
+                                    id="faqHeadingTwo">
+
+                                    <button class="accordion-button collapsed"
+                                        type="button"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#faqTwo"
+                                        aria-expanded="false"
+                                        aria-controls="faqTwo">
+
+                                        How do I choose a color palette?
+
+                                    </button>
+
+                                </h3>
+
+                                <div id="faqTwo"
+                                    class="accordion-collapse collapse"
+                                    aria-labelledby="faqHeadingTwo"
+                                    data-bs-parent="#faqAccordion">
+
+                                    <div class="accordion-body">
+                                        Choose one or two colors you enjoy,
+                                        then build around them with neutral
+                                        tones and a small number of accent
+                                        colors.
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- FAQ 3 -->
+
+                            <div class="accordion-item">
+
+                                <h3 class="accordion-header"
+                                    id="faqHeadingThree">
+
+                                    <button class="accordion-button collapsed"
+                                        type="button"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#faqThree"
+                                        aria-expanded="false"
+                                        aria-controls="faqThree">
+
+                                        Can a small room still feel spacious?
+
+                                    </button>
+
+                                </h3>
+
+                                <div id="faqThree"
+                                    class="accordion-collapse collapse"
+                                    aria-labelledby="faqHeadingThree"
+                                    data-bs-parent="#faqAccordion">
+
+                                    <div class="accordion-body">
+                                        Yes. Clear walkways, suitable
+                                        furniture sizes, layered lighting,
+                                        and uncluttered surfaces can help
+                                        a small room feel more open.
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- FAQ 4 -->
+
+                            <div class="accordion-item">
+
+                                <h3 class="accordion-header"
+                                    id="faqHeadingFour">
+
+                                    <button class="accordion-button collapsed"
+                                        type="button"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#faqFour"
+                                        aria-expanded="false"
+                                        aria-controls="faqFour">
+
+                                        Do I need to replace all my furniture?
+
+                                    </button>
+
+                                </h3>
+
+                                <div id="faqFour"
+                                    class="accordion-collapse collapse"
+                                    aria-labelledby="faqHeadingFour"
+                                    data-bs-parent="#faqAccordion">
+
+                                    <div class="accordion-body">
+                                        Not necessarily. Rearranging
+                                        existing furniture and updating
+                                        textiles, lighting, or accessories
+                                        can make a noticeable difference.
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- FAQ 5 -->
+
+                            <div class="accordion-item">
+
+                                <h3 class="accordion-header"
+                                    id="faqHeadingFive">
+
+                                    <button class="accordion-button collapsed"
+                                        type="button"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#faqFive"
+                                        aria-expanded="false"
+                                        aria-controls="faqFive">
+
+                                        Is this website connected to a real service?
+
+                                    </button>
+
+                                </h3>
+
+                                <div id="faqFive"
+                                    class="accordion-collapse collapse"
+                                    aria-labelledby="faqHeadingFive"
+                                    data-bs-parent="#faqAccordion">
+
+                                    <div class="accordion-body">
+                                        No. This repository is a front-end
+                                        practice template. The buttons
+                                        and forms are demonstration elements
+                                        and are not connected to a backend.
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTACT CTA -->
+
+        <section class="cta-section section-padding text-center"
+            id="contact">
+
+            <div class="container">
+
+                <span class="section-label">
+                    Your space, your story
+                </span>
+
+                <h2 class="mt-3 mb-3">
+                    Ready for a fresh perspective?
+                </h2>
+
+                <p class="mx-auto mb-4"
+                    style="max-width:620px;color:rgba(255,255,255,.75);">
+
+                    Have an idea in mind? Use this section to
+                    connect with your visitors.
+
+                </p>
+
+                <!-- Replace the demo email address before publishing -->
+
+                <a href="mailto:hello@example.com"
+                    class="btn btn-gold">
+
+                    Contact Us
+
+                </a>
+
+                <p class="small mt-3 mb-0"
+                    style="color:rgba(255,255,255,.58);">
+
+                    Demo email address. Replace with your own.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- NEWSLETTER -->
+
+        <section class="newsletter-section section-padding text-center">
+
+            <div class="container">
+
+                <span class="section-label">
+                    Stay inspired
+                </span>
+
+                <h2 class="section-title mt-2">
+                    Get design notes in your inbox
+                </h2>
+
+                <p class="text-muted-custom">
+                    A sample newsletter form for front-end practice.
+                </p>
+
+                <form class="newsletter-form" id="newsletterForm">
+
+                    <div class="input-group">
+
+                        <label class="visually-hidden"
+                            for="newsletterEmail">
+
+                            Email address
+
+                        </label>
+
+                        <input
+                            type="email"
+                            class="form-control"
+                            id="newsletterEmail"
+                            placeholder="Enter your email address"
+                            required>
+
+                        <button class="btn btn-gold" type="submit">
+                            Subscribe
+                        </button>
+
+                    </div>
+
+                    <p class="small text-muted-custom mt-2"
+                        id="formMessage"
+                        aria-live="polite">
+
+                        Demo only: no email is stored or submitted.
+
+                    </p>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="py-5">
+
+        <div class="container text-center">
+
+            <a href="#home" class="footer-brand">
+                Decor Studio<span class="brand-dot">.</span>
+            </a>
+
+            <p class="mt-2 mb-4">
+                Thoughtful spaces. Everyday comfort.
+            </p>
+
+            <div class="mb-4">
+
+                <!-- Replace # with your actual social profile URLs -->
+
+                <a href="#" class="social-link" aria-label="Facebook">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+
+                <a href="#" class="social-link" aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+
+                <a href="#" class="social-link" aria-label="Pinterest">
+                    <i class="fa-brands fa-pinterest-p"></i>
+                </a>
+
+                <a href="#" class="social-link" aria-label="LinkedIn">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </a>
+
+            </div>
+
+            <hr class="border-secondary">
+
+            <p class="small mb-0">
+                &copy; <span id="currentYear"></span>
+                Decor Studio. All rights reserved.
+            </p>
+
+            <p class="small mt-2 mb-0">
+                Designed by Arsalan Younis
+            </p>
+
         </div>
+
     </footer>
 
-    <footer>
-    </footer>
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
-        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
-        crossorigin="anonymous"></script>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"
-        integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+"
-        crossorigin="anonymous"></script>
+    <!-- BACK TO TOP -->
 
-    <footer style="align-content: center; text-align: center;">
-        Copyright&#169; 2024 | All rights reserved
-    </footer>
-    <a href="designn.html">Arslan</a>
+    <a href="#home"
+        class="back-to-top"
+        id="backToTop"
+        aria-label="Back to top">
+
+        <i class="fa-solid fa-arrow-up"></i>
+
+    </a>
+
+
+    <!-- Bootstrap JavaScript Bundle -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+
+    <!-- Custom JavaScript -->
+
+    <script>
+
+        // Automatic copyright year
+
+        document.getElementById("currentYear").textContent =
+            new Date().getFullYear();
+
+
+        // Back to top button
+
+        const backToTop = document.getElementById("backToTop");
+
+        window.addEventListener("scroll", function () {
+
+            if (window.scrollY > 350) {
+                backToTop.classList.add("visible");
+            } else {
+                backToTop.classList.remove("visible");
+            }
+
+        });
+
+
+        // Close mobile navbar after clicking a link
+
+        document.querySelectorAll(
+            "#mainNavigation .nav-link, #mainNavigation .btn"
+        ).forEach(function (link) {
+
+            link.addEventListener("click", function () {
+
+                const menu =
+                    document.getElementById("mainNavigation");
+
+                if (menu.classList.contains("show")) {
+
+                    bootstrap.Collapse
+                        .getOrCreateInstance(menu)
+                        .hide();
+
+                }
+
+            });
+
+        });
+
+
+        // Newsletter demo form
+
+        document.getElementById("newsletterForm")
+            .addEventListener("submit", function (event) {
+
+                event.preventDefault();
+
+                document.getElementById("formMessage").textContent =
+                    "Thank you! This is a front-end demo. Connect a backend to receive subscriptions.";
+
+                this.reset();
+
+            });
+
+    </script>
+
 </body>
-
 </html>
