@@ -1,209 +1,1194 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Product Landing Page</title>
-  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-  <style>
-    /* Adding gradient backgrounds for the different sections */
-    .hero-section {
-      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
-      color: white;
-      padding: 100px 0;
-    }
-    .bg-gradient-light {
-      background: linear-gradient(135deg, #f3f3f3 0%, #ffffff 100%);
-      padding: 60px 0;
-    }
-    .bg-gradient-dark {
-      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
-      padding: 60px 0;
-    }
-    .bg-white-section {
-      background-color: #ffffff;
-      padding: 60px 0;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Product showcase landing page featuring product highlights, features, specifications and FAQs.">
+
+    <meta name="theme-color" content="#17152e">
+
+    <title>NovaTech | Product Showcase</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+
+        :root {
+            --primary: #6a11cb;
+            --secondary: #2575fc;
+            --dark: #17152e;
+            --light: #f6f7fc;
+            --muted: #74788b;
+            --accent: #ffc857;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            margin: 0;
+            font-family: "DM Sans", sans-serif;
+            color: var(--dark);
+            line-height: 1.7;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: "Space Grotesk", sans-serif;
+        }
+
+        .section-padding {
+            padding: 90px 0;
+        }
+
+        .section-label {
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .section-title {
+            font-size: clamp(32px, 4vw, 48px);
+            font-weight: 700;
+        }
+
+        .section-description {
+            color: var(--muted);
+            max-width: 650px;
+        }
+
+        /* Buttons */
+
+        .btn-accent {
+            background: var(--accent);
+            color: var(--dark);
+            border: 1px solid var(--accent);
+            padding: 12px 25px;
+            border-radius: 7px;
+            font-weight: 700;
+            transition: .3s;
+        }
+
+        .btn-accent:hover {
+            background: #f0b83f;
+            border-color: #f0b83f;
+            color: var(--dark);
+            transform: translateY(-3px);
+        }
+
+        .btn-gradient {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 7px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .btn-gradient:hover {
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(106, 17, 203, .25);
+        }
+
+        /* Navbar */
+
+        .navbar {
+            background: rgba(255,255,255,.97);
+            box-shadow: 0 3px 20px rgba(0,0,0,.06);
+        }
+
+        .navbar-brand {
+            font-family: "Space Grotesk", sans-serif;
+            font-weight: 700;
+            font-size: 26px;
+            color: var(--primary);
+        }
+
+        .navbar .nav-link {
+            font-weight: 600;
+            color: var(--dark);
+            margin: 0 8px;
+        }
+
+        .navbar .nav-link:hover {
+            color: var(--primary);
+        }
+
+        /* Hero */
+
+        .hero-section {
+            background:
+                radial-gradient(circle at 80% 20%, rgba(255,255,255,.16), transparent 30%),
+                linear-gradient(135deg, #4b0c9c 0%, #2575fc 100%);
+            color: white;
+            padding: 110px 0;
+            overflow: hidden;
+        }
+
+        .hero-section h1 {
+            font-size: clamp(40px, 5vw, 65px);
+            font-weight: 700;
+            line-height: 1.12;
+        }
+
+        .hero-section p {
+            color: rgba(255,255,255,.82);
+            font-size: 17px;
+        }
+
+        .hero-image {
+            width: 100%;
+            max-height: 430px;
+            object-fit: contain;
+            filter: drop-shadow(0 25px 30px rgba(0,0,0,.22));
+        }
+
+        /* Feature cards */
+
+        .feature-card {
+            height: 100%;
+            padding: 32px 25px;
+            background: white;
+            border: 1px solid #ececf4;
+            border-radius: 14px;
+            transition: .3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(30,25,75,.09);
+        }
+
+        .feature-icon {
+            width: 58px;
+            height: 58px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 20px;
+            border-radius: 14px;
+            background: #f1eaff;
+            color: var(--primary);
+            font-size: 24px;
+        }
+
+        .feature-card h3 {
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .feature-card p {
+            color: var(--muted);
+            margin-bottom: 0;
+        }
+
+        /* Product information */
+
+        .product-section {
+            background: var(--light);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 390px;
+            object-fit: contain;
+            padding: 25px;
+            background: white;
+            border-radius: 18px;
+        }
+
+        .product-copy h2 {
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .product-copy p {
+            color: var(--muted);
+        }
+
+        .product-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .product-list li {
+            margin: 12px 0;
+            color: var(--muted);
+        }
+
+        .product-list i {
+            color: var(--primary);
+            margin-right: 10px;
+        }
+
+        /* Process */
+
+        .process-card {
+            height: 100%;
+            text-align: center;
+            padding: 35px 25px;
+            background: var(--light);
+            border-radius: 14px;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            color: white;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .process-card h3 {
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .process-card p {
+            color: var(--muted);
+            margin-bottom: 0;
+        }
+
+        /* FAQ */
+
+        .faq-section {
+            background: var(--light);
+        }
+
+        .accordion-item {
+            border: 0;
+            border-bottom: 1px solid #e4e5ed;
+            background: transparent;
+        }
+
+        .accordion-button {
+            padding: 22px 10px;
+            background: transparent;
+            font-weight: 700;
+            color: var(--dark);
+            box-shadow: none !important;
+        }
+
+        .accordion-button:not(.collapsed) {
+            color: var(--primary);
+            background: transparent;
+        }
+
+        .accordion-body {
+            color: var(--muted);
+            padding: 5px 10px 22px;
+        }
+
+        /* Signup */
+
+        .signup-section {
+            background: linear-gradient(135deg, #4b0c9c, #2575fc);
+            color: white;
+        }
+
+        .signup-form {
+            max-width: 550px;
+            margin: 25px auto 0;
+        }
+
+        .signup-form .form-control {
+            min-height: 50px;
+            border-radius: 7px;
+        }
+
+        /* Footer */
+
+        footer {
+            background: var(--dark);
+            color: rgba(255,255,255,.7);
+        }
+
+        .footer-brand {
+            color: white;
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        .social-link {
+            display: inline-grid;
+            place-items: center;
+            width: 40px;
+            height: 40px;
+            margin: 0 5px;
+            color: white;
+            border: 1px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            transition: .3s;
+        }
+
+        .social-link:hover {
+            background: var(--accent);
+            color: var(--dark);
+            border-color: var(--accent);
+        }
+
+        /* Back to top */
+
+        .back-to-top {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 1000;
+            width: 45px;
+            height: 45px;
+            display: grid;
+            place-items: center;
+            color: white;
+            background: var(--primary);
+            border-radius: 50%;
+            opacity: 0;
+            visibility: hidden;
+            transition: .3s;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 767px) {
+
+            .section-padding {
+                padding: 65px 0;
+            }
+
+            .hero-section {
+                padding: 75px 0;
+                text-align: center;
+            }
+
+            .hero-image {
+                margin-top: 40px;
+                max-height: 300px;
+            }
+
+            .product-image {
+                height: 280px;
+            }
+
+        }
+
+    </style>
 </head>
+
 <body>
 
-<!-- Navbar -->
-<nav class="navbar navbar-expand-lg navbar-light bg-light">
-  <a class="navbar-brand" href="#">Product</a>
-  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-    <span class="navbar-toggler-icon"></span>
-  </button>
-  <div class="collapse navbar-collapse" id="navbarNav">
-    <ul class="navbar-nav ml-auto">
-      <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
-      <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-      <li class="nav-item"><a class="nav-link" href="#process">Process</a></li>
-      <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
-      <li class="nav-item"><a class="btn btn-warning" href="#signup">Sign Up</a></li>
-    </ul>
-  </div>
-</nav>
+    <!-- NAVBAR -->
 
-<!-- Hero Section -->
-<section class="hero-section text-center">
-  <div class="container">
-    <div class="row align-items-center">
-      <div class="col-md-6">
-        <h1>Product Landing Page Showcase</h1>
-        <p>Lorem ipsum is simply dummy text of the printing and typesetting industry.</p>
-        <button class="btn btn-warning mx-2">Details</button>
-        <button class="btn btn-outline-light mx-2">Contact</button>
-      </div>
-      <div class="col-md-6">
-        <img src="image1.jpg" alt="Product showcase" class="img-fluid">
-      </div>
-    </div>
-  </div>
-</section>
+    <nav class="navbar navbar-expand-lg sticky-top">
 
-<!-- Features Section -->
-<section id="features" class="bg-white-section">
-  <div class="container">
-    <div class="row text-center">
-      <div class="col-md-4 mb-4">
-        <div class="card">
-          <div class="card-body">
-            <h4 class="card-title">Feature 1</h4>
-            <p class="card-text">Lorem ipsum is simply dummy text of the printing industry.</p>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-4 mb-4">
-        <div class="card">
-          <div class="card-body">
-            <h4 class="card-title">Feature 2</h4>
-            <p class="card-text">Lorem ipsum is simply dummy text of the printing industry.</p>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-4 mb-4">
-        <div class="card">
-          <div class="card-body">
-            <h4 class="card-title">Feature 3</h4>
-            <p class="card-text">Lorem ipsum is simply dummy text of the printing industry.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+        <div class="container">
 
-<!-- Product Structure Section -->
-<section id="about" class="bg-gradient-light">
-  <div class="container">
-    <div class="row align-items-center">
-      <div class="col-md-6">
-        <img src="laptop-image.png" alt="Laptop Structure" class="img-fluid">
-      </div>
-      <div class="col-md-6">
-        <h3>Product Basic Structure in Laptop</h3>
-        <p>Lorem ipsum is simply dummy text of the printing and typesetting industry.</p>
-        <button class="btn btn-primary">View More</button>
-      </div>
-    </div>
-    <div class="row align-items-center mt-5">
-      <div class="col-md-6 order-md-2">
-        <img src="mobile-image.png" alt="Mobile Structure" class="img-fluid">
-      </div>
-      <div class="col-md-6 order-md-1">
-        <h3>Product Basic Structure in Mobile</h3>
-        <p>Lorem ipsum is simply dummy text of the printing and typesetting industry.</p>
-        <button class="btn btn-primary">View More</button>
-      </div>
-    </div>
-  </div>
-</section>
+            <a class="navbar-brand" href="#home">
+                NovaTech<span style="color:#2575fc;">.</span>
+            </a>
 
-<!-- Process Steps Section -->
-<section id="process" class="bg-white-section">
-  <div class="container">
-    <div class="row text-center">
-      <div class="col-md-4 mb-4">
-        <div class="card">
-          <div class="card-body">
-            <h4 class="card-title">Step 1</h4>
-            <p class="card-text">Lorem ipsum is simply dummy text of the printing industry.</p>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-4 mb-4">
-        <div class="card">
-          <div class="card-body">
-            <h4 class="card-title">Step 2</h4>
-            <p class="card-text">Lorem ipsum is simply dummy text of the printing industry.</p>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-4 mb-4">
-        <div class="card">
-          <div class="card-body">
-            <h4 class="card-title">Step 3</h4>
-            <p class="card-text">Lorem ipsum is simply dummy text of the printing industry.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarNav"
+                aria-controls="navbarNav"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
 
-<!-- FAQ Section -->
-<section id="faq" class="bg-gradient-light py-5">
-  <div class="container">
-    <h3 class="text-center mb-4">Frequently Asked Questions & Discussions</h3>
-    <div class="accordion" id="faqAccordion">
-      <div class="card">
-        <div class="card-header" id="headingOne">
-          <h5 class="mb-0">
-            <button class="btn btn-link" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
-              Frequently asked question 1
+                <span class="navbar-toggler-icon"></span>
+
             </button>
-          </h5>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">Features</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#process">Process</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#faq">FAQ</a>
+                    </li>
+
+                    <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+                        <a class="btn btn-accent" href="#signup">
+                            Get Started
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
         </div>
-        <div id="collapseOne" class="collapse show" aria-labelledby="headingOne" data-parent="#faqAccordion">
-          <div class="card-body">
-            Lorem ipsum is simply dummy text of the printing industry.
-          </div>
+
+    </nav>
+
+
+    <main>
+
+        <!-- HERO -->
+
+        <section class="hero-section" id="home">
+
+            <div class="container">
+
+                <div class="row align-items-center g-5">
+
+                    <div class="col-12 col-lg-6">
+
+                        <span class="text-uppercase small font-weight-bold"
+                            style="letter-spacing:3px;color:#ffc857;">
+
+                            Introducing NovaTech
+
+                        </span>
+
+                        <h1 class="mt-3">
+                            Technology that makes life simpler.
+                        </h1>
+
+                        <p class="mt-4">
+                            Explore modern technology, smart product
+                            features, and a better digital experience
+                            designed around your everyday needs.
+                        </p>
+
+                        <div class="d-flex flex-wrap gap-3 mt-4">
+
+                            <a href="#features" class="btn btn-accent">
+                                Explore Features
+                            </a>
+
+                            <a href="#about"
+                                class="btn btn-outline-light px-4 py-3">
+
+                                Discover More
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-12 col-lg-6 text-center">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1000&q=85"
+                            alt="Modern laptop product showcase"
+                            class="hero-image">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FEATURES -->
+
+        <section class="section-padding" id="features">
+
+            <div class="container">
+
+                <div class="text-center mb-5">
+
+                    <span class="section-label">
+                        Key Features
+                    </span>
+
+                    <h2 class="section-title mt-2">
+                        Everything you need
+                    </h2>
+
+                    <p class="section-description mx-auto mt-3">
+                        Explore the important features that make
+                        a product useful and easy to experience.
+                    </p>
+
+                </div>
+
+                <div class="row g-4">
+
+                    <div class="col-12 col-md-6 col-lg-4">
+
+                        <article class="feature-card">
+
+                            <div class="feature-icon">
+                                <i class="fa-solid fa-bolt"></i>
+                            </div>
+
+                            <h3>High Performance</h3>
+
+                            <p>
+                                A smooth and efficient experience
+                                for everyday productivity.
+                            </p>
+
+                        </article>
+
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-4">
+
+                        <article class="feature-card">
+
+                            <div class="feature-icon">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+
+                            <h3>Smart Protection</h3>
+
+                            <p>
+                                Designed around reliability and
+                                a secure user experience.
+                            </p>
+
+                        </article>
+
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-4">
+
+                        <article class="feature-card">
+
+                            <div class="feature-icon">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            </div>
+
+                            <h3>Modern Design</h3>
+
+                            <p>
+                                A clean and modern interface
+                                with thoughtful details.
+                            </p>
+
+                        </article>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PRODUCT ABOUT -->
+
+        <section class="product-section section-padding" id="about">
+
+            <div class="container">
+
+                <div class="row align-items-center g-5">
+
+                    <div class="col-12 col-lg-6">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1000&q=85"
+                            alt="Laptop product"
+                            class="product-image"
+                            loading="lazy">
+
+                    </div>
+
+                    <div class="col-12 col-lg-6">
+
+                        <div class="product-copy">
+
+                            <span class="section-label">
+                                Product Overview
+                            </span>
+
+                            <h2 class="section-title mt-3">
+                                Built for modern productivity
+                            </h2>
+
+                            <p class="mt-3">
+                                Explore a modern laptop concept with
+                                a focus on usability, performance,
+                                portability, and everyday productivity.
+                            </p>
+
+                            <ul class="product-list mt-4">
+
+                                <li>
+                                    <i class="fa-solid fa-check"></i>
+                                    Clean and modern design
+                                </li>
+
+                                <li>
+                                    <i class="fa-solid fa-check"></i>
+                                    Productivity-focused experience
+                                </li>
+
+                                <li>
+                                    <i class="fa-solid fa-check"></i>
+                                    Portable and practical concept
+                                </li>
+
+                            </ul>
+
+                            <a href="#signup" class="btn btn-gradient mt-3">
+                                Get Started
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MOBILE PRODUCT -->
+
+                <div class="row align-items-center g-5 mt-5">
+
+                    <div class="col-12 col-lg-6 order-2 order-lg-1">
+
+                        <div class="product-copy">
+
+                            <span class="section-label">
+                                Mobile Experience
+                            </span>
+
+                            <h2 class="section-title mt-3">
+                                Your digital world in your hands
+                            </h2>
+
+                            <p class="mt-3">
+                                Discover a mobile-first experience
+                                that combines convenience, accessibility,
+                                and modern digital design.
+                            </p>
+
+                            <ul class="product-list mt-4">
+
+                                <li>
+                                    <i class="fa-solid fa-check"></i>
+                                    Easy-to-use interface
+                                </li>
+
+                                <li>
+                                    <i class="fa-solid fa-check"></i>
+                                    Convenient everyday experience
+                                </li>
+
+                                <li>
+                                    <i class="fa-solid fa-check"></i>
+                                    Modern visual presentation
+                                </li>
+
+                            </ul>
+
+                            <a href="#signup" class="btn btn-gradient mt-3">
+                                Learn More
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-12 col-lg-6 order-1 order-lg-2">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1000&q=85"
+                            alt="Modern smartphone product"
+                            class="product-image"
+                            loading="lazy">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROCESS -->
+
+        <section class="section-padding" id="process">
+
+            <div class="container">
+
+                <div class="text-center mb-5">
+
+                    <span class="section-label">
+                        How It Works
+                    </span>
+
+                    <h2 class="section-title mt-2">
+                        Simple steps to get started
+                    </h2>
+
+                </div>
+
+                <div class="row g-4">
+
+                    <div class="col-12 col-md-6 col-lg-4">
+
+                        <article class="process-card">
+
+                            <div class="step-number">01</div>
+
+                            <h3>Explore</h3>
+
+                            <p>
+                                Discover product information
+                                and explore its key features.
+                            </p>
+
+                        </article>
+
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-4">
+
+                        <article class="process-card">
+
+                            <div class="step-number">02</div>
+
+                            <h3>Choose</h3>
+
+                            <p>
+                                Review available information
+                                and select what suits your needs.
+                            </p>
+
+                        </article>
+
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-4">
+
+                        <article class="process-card">
+
+                            <div class="step-number">03</div>
+
+                            <h3>Get Started</h3>
+
+                            <p>
+                                Follow the next steps to begin
+                                your product experience.
+                            </p>
+
+                        </article>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FAQ -->
+
+        <section class="faq-section section-padding" id="faq">
+
+            <div class="container">
+
+                <div class="text-center mb-5">
+
+                    <span class="section-label">
+                        Need Help?
+                    </span>
+
+                    <h2 class="section-title mt-2">
+                        Frequently Asked Questions
+                    </h2>
+
+                </div>
+
+                <div class="row justify-content-center">
+
+                    <div class="col-12 col-lg-9">
+
+                        <div class="accordion" id="faqAccordion">
+
+                            <div class="accordion-item">
+
+                                <h3 class="accordion-header" id="headingOne">
+
+                                    <button class="accordion-button"
+                                        type="button"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#collapseOne"
+                                        aria-expanded="true"
+                                        aria-controls="collapseOne">
+
+                                        What is this product landing page?
+
+                                    </button>
+
+                                </h3>
+
+                                <div id="collapseOne"
+                                    class="accordion-collapse collapse show"
+                                    aria-labelledby="headingOne"
+                                    data-bs-parent="#faqAccordion">
+
+                                    <div class="accordion-body">
+                                        It is a front-end product showcase
+                                        template designed to present
+                                        product information and features.
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="accordion-item">
+
+                                <h3 class="accordion-header" id="headingTwo">
+
+                                    <button class="accordion-button collapsed"
+                                        type="button"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#collapseTwo"
+                                        aria-expanded="false"
+                                        aria-controls="collapseTwo">
+
+                                        Is this a real online store?
+
+                                    </button>
+
+                                </h3>
+
+                                <div id="collapseTwo"
+                                    class="accordion-collapse collapse"
+                                    aria-labelledby="headingTwo"
+                                    data-bs-parent="#faqAccordion">
+
+                                    <div class="accordion-body">
+                                        No. This is a front-end practice
+                                        project. It does not include
+                                        shopping cart or payment processing.
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="accordion-item">
+
+                                <h3 class="accordion-header" id="headingThree">
+
+                                    <button class="accordion-button collapsed"
+                                        type="button"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#collapseThree"
+                                        aria-expanded="false"
+                                        aria-controls="collapseThree">
+
+                                        Is the page mobile responsive?
+
+                                    </button>
+
+                                </h3>
+
+                                <div id="collapseThree"
+                                    class="accordion-collapse collapse"
+                                    aria-labelledby="headingThree"
+                                    data-bs-parent="#faqAccordion">
+
+                                    <div class="accordion-body">
+                                        Yes. Bootstrap responsive grid
+                                        classes are used to support
+                                        mobile, tablet, and desktop layouts.
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="accordion-item">
+
+                                <h3 class="accordion-header" id="headingFour">
+
+                                    <button class="accordion-button collapsed"
+                                        type="button"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#collapseFour"
+                                        aria-expanded="false"
+                                        aria-controls="collapseFour">
+
+                                        Can I customize this template?
+
+                                    </button>
+
+                                </h3>
+
+                                <div id="collapseFour"
+                                    class="accordion-collapse collapse"
+                                    aria-labelledby="headingFour"
+                                    data-bs-parent="#faqAccordion">
+
+                                    <div class="accordion-body">
+                                        Yes. You can replace the product
+                                        images, descriptions, colors,
+                                        and links with your own content.
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SIGNUP -->
+
+        <section class="signup-section section-padding text-center"
+            id="signup">
+
+            <div class="container">
+
+                <span class="text-uppercase small"
+                    style="letter-spacing:3px;color:#ffc857;">
+
+                    Stay Connected
+
+                </span>
+
+                <h2 class="section-title text-white mt-3">
+                    Get the latest updates
+                </h2>
+
+                <p class="mt-3"
+                    style="color:rgba(255,255,255,.8);">
+
+                    Subscribe to our newsletter for product news
+                    and updates.
+
+                </p>
+
+                <form class="signup-form" id="signupForm">
+
+                    <div class="input-group">
+
+                        <label for="emailAddress" class="visually-hidden">
+                            Email address
+                        </label>
+
+                        <input
+                            type="email"
+                            class="form-control"
+                            id="emailAddress"
+                            placeholder="Enter your email address"
+                            required>
+
+                        <button class="btn btn-accent" type="submit">
+                            Subscribe
+                        </button>
+
+                    </div>
+
+                    <p class="small mt-3 mb-0"
+                        id="signupMessage"
+                        aria-live="polite">
+
+                        Demo form: no email is stored or submitted.
+
+                    </p>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="py-5">
+
+        <div class="container text-center">
+
+            <a href="#home" class="footer-brand">
+                NovaTech<span style="color:#2575fc;">.</span>
+            </a>
+
+            <p class="mt-2 mb-4">
+                Modern ideas. Better experiences.
+            </p>
+
+            <!-- Replace # with your actual profile links -->
+
+            <div class="mb-4">
+
+                <a href="#" class="social-link" aria-label="Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+
+                <a href="#" class="social-link" aria-label="Twitter">
+                    <i class="fab fa-x-twitter"></i>
+                </a>
+
+                <a href="#" class="social-link" aria-label="LinkedIn">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+
+                <a href="#" class="social-link" aria-label="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+
+            </div>
+
+            <hr class="border-secondary">
+
+            <p class="small mb-0">
+                &copy; <span id="currentYear"></span>
+                NovaTech. All rights reserved.
+            </p>
+
+            <p class="small mt-2 mb-0">
+                Designed by Arsalan Younis
+            </p>
+
         </div>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- Subscribe Section -->
-<section id="signup" class="bg-gradient-dark text-center text-white py-5">
-  <div class="container">
-    <h4>Subscribe to Our Daily Newsletter</h4>
-    <form class="form-inline justify-content-center mt-3">
-      <input type="email" class="form-control mr-2" placeholder="Enter your email">
-      <button type="submit" class="btn btn-warning">Subscribe</button>
-    </form>
-  </div>
-</section>
+    </footer>
 
-<!-- Footer with Social Media Icons -->
-<footer class="bg-dark text-white text-center py-4">
-  <p>Designed by Your Company</p>
-  <div>
-    <a href="#" class="text-white mx-2"><i class="fab fa-facebook-f"></i></a>
-    <a href="#" class="text-white mx-2"><i class="fab fa-twitter"></i></a>
-    <a href="#" class="text-white mx-2"><i class="fab fa-linkedin-in"></i></a>
-    <a href="#" class="text-white mx-2"><i class="fab fa-instagram"></i></a>
-  </div>
-</footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
-        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
-        crossorigin="anonymous"></script>
+    <!-- BACK TO TOP -->
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"
-        integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+"
-        crossorigin="anonymous"></script>
+    <a href="#home"
+        class="back-to-top"
+        id="backToTop"
+        aria-label="Back to top">
+
+        <i class="fa-solid fa-arrow-up"></i>
+
+    </a>
+
+
+    <!-- Bootstrap 5 JavaScript Bundle -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+
+    <!-- Custom JavaScript -->
+
+    <script>
+
+        // Automatic copyright year
+
+        document.getElementById("currentYear").textContent =
+            new Date().getFullYear();
+
+
+        // Back to top button
+
+        const backToTop = document.getElementById("backToTop");
+
+        window.addEventListener("scroll", function () {
+
+            backToTop.classList.toggle(
+                "visible",
+                window.scrollY > 350
+            );
+
+        });
+
+
+        // Close mobile menu after clicking navigation links
+
+        document.querySelectorAll(
+            "#navbarNav .nav-link, #navbarNav .btn"
+        ).forEach(function (link) {
+
+            link.addEventListener("click", function () {
+
+                const menu = document.getElementById("navbarNav");
+
+                if (menu.classList.contains("show")) {
+
+                    bootstrap.Collapse
+                        .getOrCreateInstance(menu)
+                        .hide();
+
+                }
+
+            });
+
+        });
+
+
+        // Newsletter demo form
+
+        document.getElementById("signupForm")
+            .addEventListener("submit", function (event) {
+
+                event.preventDefault();
+
+                document.getElementById("signupMessage").textContent =
+                    "Thank you! This is a front-end demo. Connect a backend to receive subscriptions.";
+
+                this.reset();
+
+            });
+
+    </script>
+
 </body>
 </html>
